@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100b1b">
+<title>给你的一封信 ♡</title>
+<link rel="icon" href="image.jpg" type="image/jpg">
+<style>
+:root{--pink:#ff5c98;--ink:#fff5fa}
+*{box-sizing:border-box}
+html{min-height:100%;background:#090916}
+body{margin:0;min-height:100vh;min-height:100svh;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 50% 42%,#39172f 0%,#1a1028 48%,#080812 100%);overflow-x:hidden}
+#stars,.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden}#stars{z-index:0}.floaties{z-index:3}
+.star{position:absolute;background:#fff;width:2px;height:2px;border-radius:50%;animation:twinkle var(--dur) ease-in-out infinite;opacity:.2}
+@keyframes twinkle{50%{opacity:.95;transform:scale(1.8)}}
+main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
+#intro,#letterScreen{width:min(720px,100%);margin:auto;text-align:center;transition:opacity .8s,transform .8s}
+#intro.fade{opacity:0;transform:scale(.86);pointer-events:none;position:absolute}
+#letterScreen{opacity:0;transform:translateY(20px);display:none}#letterScreen.show{display:block;animation:arrive .9s forwards}
+@keyframes arrive{to{opacity:1;transform:translateY(0)}}
+.heart-button{border:0;background:none;cursor:pointer;display:block;margin:0 auto 22px;padding:38px 42px 52px;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.heart{position:relative;width:clamp(64px,10vw,92px);height:clamp(64px,10vw,92px);background:var(--pink);transform:rotate(-45deg);animation:pulse 1.2s infinite;filter:drop-shadow(0 0 24px #ff438988)}
+.heart:before,.heart:after{content:"";position:absolute;width:100%;height:100%;background:inherit;border-radius:50%}.heart:before{top:-50%;left:0}.heart:after{top:0;left:50%}
+@keyframes pulse{0%,100%{transform:rotate(-45deg) scale(1)}15%{transform:rotate(-45deg) scale(1.15)}30%{transform:rotate(-45deg) scale(1)}45%{transform:rotate(-45deg) scale(1.07)}}
+h1{font-weight:500;letter-spacing:1.5px;font-size:clamp(25px,4.5vw,40px);line-height:1.4;margin:10px 0}
+.sub{color:#e9b7d0;letter-spacing:1.5px;font-size:clamp(12px,2vw,14px);margin:10px 0 25px}
+.card{background:rgba(255,255,255,.055);border:1px solid #ffc0dc35;box-shadow:0 15px 50px #0003;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:clamp(20px,4vw,34px);text-align:left}
+.typed{white-space:pre-wrap;min-height:140px;line-height:2;font-size:clamp(15px,2.2vw,18px);color:#fff0f6;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+button.secondary{border:1px solid #ffc0dc55;color:#ffe2ef;background:#ffffff0a;border-radius:999px;padding:12px 18px;cursor:pointer;font-size:14px;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.secondary:hover{background:#ff5c9820}button.secondary:focus-visible,.heart-button:focus-visible{outline:2px solid #ff9fc5;outline-offset:4px}
+.small{color:#cda8bd;font-size:12px;line-height:1.7;margin-top:16px}
+ .final{font-size:clamp(20px,4vw,28px);line-height:1.6;color:#ffb3d2;margin-top:26px;opacity:0;transition:opacity 1.5s;text-align:center}.final.visible{opacity:1}
+.mouse-cameo{display:none;margin:22px auto 0;text-align:center;animation:mouseIn .7s cubic-bezier(.2,1.5,.5,1) both;user-select:none}.mouse-cameo.show{display:block}.mouse-name{font-size:14px;color:#f7b7d7;letter-spacing:2px;margin-bottom:4px;text-shadow:0 0 12px #ff77b5}.mouse-emoji{font-size:clamp(54px,10vw,78px);display:inline-block;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 0 12px #ff77b588);transition:transform .15s}.mouse-emoji:hover{transform:scale(1.08)}.mouse-tip{font-size:13px;color:#e9b7d0;margin-top:3px}.mouse-speech{min-height:30px;margin:10px auto 0;color:#ffd5e8;font-size:15px;opacity:0;transition:opacity .2s}.mouse-speech.show{opacity:1}.mouse-cameo.hit .mouse-emoji{animation:mouseHit .42s ease-in-out}.mouse-cameo.hit .mouse-speech{opacity:1}@keyframes mouseIn{from{opacity:0;transform:translateY(20px) scale(.75)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes mouseHit{0%{transform:translateX(0) scale(1)}20%{transform:translateX(-12px) rotate(-12deg) scale(.8)}40%{transform:translateX(12px) rotate(12deg) scale(.85)}60%{transform:translateX(-7px) rotate(-8deg)}80%{transform:translateX(5px) rotate(5deg)}100%{transform:translateX(0) rotate(0) scale(1)}}
+.floating{position:absolute;bottom:-40px;animation:floatup var(--time) ease-out forwards;opacity:0;color:#ff9fc5}
+@keyframes floatup{0%{transform:translateY(0) rotate(0) scale(.5);opacity:0}15%{opacity:.9}100%{transform:translateY(-105vh) rotate(35deg) scale(1.4);opacity:0}}
+@media(max-width:800px){main{padding-left:clamp(16px,4vw,28px);padding-right:clamp(16px,4vw,28px)}.card{border-radius:20px}}
+@media(max-width:520px){main{align-items:center;padding:24px 16px max(26px,env(safe-area-inset-bottom))}#intro,#letterScreen{width:100%}.heart-button{padding:32px 38px 46px;margin-bottom:16px}h1{font-size:clamp(24px,7vw,32px);letter-spacing:1px}.sub{letter-spacing:1px;margin:8px 0 22px}.card{padding:20px 17px;border-radius:18px}.typed{font-size:16px;line-height:1.95;min-height:120px}.controls{gap:10px;margin-top:16px}button.secondary{flex:1 1 145px;padding:12px 14px}.small{font-size:12px}}
+@media(max-height:520px) and (max-width:900px){main{align-items:flex-start;padding-top:24px;padding-bottom:24px}.heart-button{padding:22px 34px 34px;margin-bottom:10px}.heart{width:56px;height:56px}h1{font-size:25px}#letterScreen{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){.star,.heart,.floating{animation:none!important}*,*:before,*:after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div><div class="floaties" id="floaties" aria-hidden="true"></div>
+<main>
+<section id="intro">
+<button class="heart-button" id="open" aria-label="打开这封信"><div class="heart"></div></button>
+<h1>给你的一封道歉信 ♡</h1><div class="sub">一份只属于哭包的信</div>
+<p style="color:#f4c5dc;font-size:clamp(14px,2.5vw,16px)">轻轻点一下爱心，打开(。・ω・。) ♡</p>
+</section>
+<section id="letterScreen">
+<h1>给我最美丽，善良，大方，可爱，又正的哭包老板娘！ ♡</h1><div class="sub">想对你说的一些话</div>
+<div class="card"><div class="typed" id="typed"></div><div class="final" id="final">对不起，哭包，我爱你 ♡</div><div class="mouse-cameo" id="mouseCameo"><div class="mouse-name">Z MOUSE</div><div class="mouse-emoji" id="mouse" role="button" tabindex="0" aria-label="戳一下这只小老鼠">🐭</div><div class="mouse-tip">偷偷提示：可以打他 XD</div><div class="mouse-speech" id="mouseSpeech">好痛！！QAQ</div></div></div>
+<div class="controls"><button class="secondary" id="replay">重新阅读这封信 ♡</button><button class="secondary" id="musicToggle">播放音乐 ♪</button></div>
+<div class="small">希望这份小小的心意，能让你感受到我的认真 ♡</div>
+</section>
+</main>
+<audio id="audio" loop src="love.mp3"></audio>
+<script>
+const message = `关于昨天我在和你打电话的时候，我其实不应该那样批评你。毕竟这通电话是我主动打的，而且你也要回去了，你肯定会希望我多和你讲话，但是我却没有。我那边做功课，把你晾在那边，其实我应该主动和你开启话题的。
+
+说真的，做功课不讲话真的是一个很愚蠢的理由，我不应该拿功课当作我不理会你、不和你聊天的理由。我知道我错了。
+
+为了弥补这次错误，我做了这个网站给你（顺便写曲子 XD），做了一整天 XD。我想拿出我的实力，做一份比较特别的道歉礼物给你，而不是单单说一句对不起。
+
+OK，回去话题 XD。我现在也知道自己的错误了，不应该把错误抛在你身上。你可以不必马上原谅我，毕竟我还欠你很多东西（马桶、迪士尼、18 Pro Max、化妆品，还有其他东西 XD）。我想一个一个把答应你的东西实现。
+
+昨天的事情，我真的对不起你。我不应该这样对待你，让你委屈了。♡`;
+const ending = "对不起，哭包，我爱你 ♡";
+const intro=document.getElementById('intro'),screen=document.getElementById('letterScreen'),typed=document.getElementById('typed'),finalEl=document.getElementById('final'),audio=document.getElementById('audio'),musicToggle=document.getElementById('musicToggle');
+const stars=document.getElementById('stars');
+for(let i=0;i<90;i++){const s=document.createElement('span');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--dur',(2+Math.random()*4)+'s');s.style.animationDelay=Math.random()*4+'s';stars.appendChild(s)}
+let timer,opened=false;const mouseCameo=document.getElementById("mouseCameo"),mouse=document.getElementById("mouse"),mouseSpeech=document.getElementById("mouseSpeech");
+function typeLetter(){clearInterval(timer);typed.textContent='';finalEl.classList.remove('visible');mouseCameo.classList.remove("show","hit");mouseSpeech.classList.remove("show");let i=0;timer=setInterval(()=>{if(i<message.length){typed.textContent+=message[i++]}else{clearInterval(timer);finalEl.textContent=ending;setTimeout(()=>{finalEl.classList.add('visible');mouseCameo.classList.add("show")},500);burst(24)}},42)}
+const mouseLines=["好痛！！QAQ","喂！！为什么打我啦！！","我只是路过的老鼠欸！！","呜呜呜……不要打了啦！","痛痛痛！！😭","你这个人怎么这样 XD"];
+function hitMouse(){mouseCameo.classList.remove("hit");void mouseCameo.offsetWidth;mouseCameo.classList.add("hit");mouseSpeech.textContent=mouseLines[Math.floor(Math.random()*mouseLines.length)];mouseSpeech.classList.add("show");setTimeout(()=>mouseCameo.classList.remove("hit"),450);burst(5)}
+mouse.addEventListener("click",hitMouse);mouse.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hitMouse()}});
+document.getElementById('open').addEventListener('click',()=>{if(opened)return;opened=true;audio.volume=.35;audio.play().then(()=>musicToggle.textContent='暂停音乐 ♪').catch(()=>musicToggle.textContent='播放音乐 ♪');burst(24);intro.classList.add('fade');setTimeout(()=>{intro.style.display='none';screen.classList.add('show');typeLetter()},650)});
+document.getElementById('replay').addEventListener('click',()=>{burst(12);typeLetter()});
+function burst(count){const layer=document.getElementById('floaties');for(let i=0;i<count;i++){const h=document.createElement('span');h.className='floating';h.textContent=['♡','♥','💕','✦'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'%';h.style.setProperty('--time',(3+Math.random()*3)+'s');h.style.fontSize=(14+Math.random()*24)+'px';h.style.animationDelay=Math.random()*.45+'s';layer.appendChild(h);setTimeout(()=>h.remove(),7000)}}
+musicToggle.addEventListener('click',()=>{if(audio.paused){audio.play().then(()=>musicToggle.textContent='暂停音乐 ♪').catch(()=>musicToggle.textContent='播放音乐 ♪')}else{audio.pause();musicToggle.textContent='播放音乐 ♪'}});
+</script>
+</body>
+</html>
